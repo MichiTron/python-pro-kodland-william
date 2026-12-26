@@ -21,6 +21,7 @@
         {% block content %}
         <form action="{{ url_for('form_create') }}" method="post" class="creat-form">
             <div class="form__card">
+                {% if error %}<p class="error">{{ error }}</p>{% endif %}
                 <img class="card__img" src="../static/img/post_icon.png" width="250" height="250" alt="post_icon">
                 <div class="form__inputs">
                     <label for="title">

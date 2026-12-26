@@ -3,7 +3,8 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# Habilidades: la plantilla las dibuja con un bucle, para añadir una basta agregar un diccionario
+# Habilidades: la plantilla las dibuja con un bucle.
+# Para añadir una basta con agregar un diccionario.
 HABILIDADES = [
     {'id': 'python', 'nombre': 'Python', 'imagen': 'python.png',
      'info': 'Scripts, bots y aplicaciones web. Mi lenguaje principal.'},
@@ -20,17 +21,21 @@ PROYECTOS = [
     {'nombre': 'Bot de Discord', 'skills': ['python', 'discord'],
      'info': 'Bot que responde comandos y eventos en un servidor.', 'url': ''},
     {'nombre': 'Calculadora ecológica', 'skills': ['python', 'html'],
-     'info': 'Calcula el impacto ambiental de hábitos diarios.', 'url': ''},
+     'info': 'Calcula el impacto ambiental de hábitos diarios.',
+     'url': ''},
     {'nombre': 'Generador de memes', 'skills': ['python'],
-     'info': 'Cambia el fondo de una imagen y le añade un pie de foto.', 'url': ''},
+     'info': 'Cambia el fondo de una imagen y le añade un pie de foto.',
+     'url': ''},
     {'nombre': 'Diario del programador', 'skills': ['python', 'html', 'db'],
-     'info': 'Sitio con Flask y SQLite para guardar apuntes con usuario y contraseña.', 'url': ''},
+     'info': 'Sitio con Flask y SQLite para guardar apuntes '
+             'con usuario y contraseña.', 'url': ''},
     {'nombre': 'Bot clasificador de imágenes', 'skills': ['python', 'discord'],
      'info': 'Bot que recibe una foto y dice qué contiene.', 'url': ''},
     {'nombre': 'Traductor de voz', 'skills': ['python'],
      'info': 'Escucha una frase y la traduce a otro idioma.', 'url': ''},
     {'nombre': 'Juego de pronunciación', 'skills': ['python'],
-     'info': 'Juego para practicar la pronunciación de palabras en inglés.', 'url': ''},
+     'info': 'Juego para practicar la pronunciación de palabras en inglés.',
+     'url': ''},
 ]
 
 # Datos del formulario de contacto guardados en variables
@@ -40,11 +45,12 @@ mensajes = []  # historial en memoria; se pierde al reiniciar la app
 
 
 def mostrar(skill=None, enviado=False):
-    """Renderiza la página; si hay una habilidad elegida filtra los proyectos."""
+    """Muestra la página; con una habilidad elegida filtra los proyectos."""
     proyectos = [p for p in PROYECTOS if skill is None or skill in p['skills']]
-    return render_template('index.html', habilidades=HABILIDADES, proyectos=proyectos,
-                           skill=skill, enviado=enviado,
-                           email=ultimo_email, comentario=ultimo_comentario)
+    return render_template(
+        'index.html', habilidades=HABILIDADES, proyectos=proyectos,
+        skill=skill, enviado=enviado,
+        email=ultimo_email, comentario=ultimo_comentario)
 
 
 # Página de contenidos en ejecución
@@ -66,8 +72,13 @@ def process_form():
 @app.route('/contacto', methods=['POST'])
 def contacto():
     global ultimo_email, ultimo_comentario
-    ultimo_email = request.form['email']
-    ultimo_comentario = request.form['text']
+    email = request.form['email'].strip()
+    comentario = request.form['text'].strip()
+    # "required" en el HTML no detiene un campo lleno de espacios
+    if not email or not comentario:
+        return mostrar()
+    ultimo_email = email
+    ultimo_comentario = comentario
     mensajes.append({'email': ultimo_email, 'text': ultimo_comentario})
     print(f'Nuevo mensaje de {ultimo_email}: {ultimo_comentario}')
     return mostrar(enviado=True)

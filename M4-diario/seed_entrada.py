@@ -1,9 +1,14 @@
-# Crea un usuario de prueba y las entradas del diario (115626 y 115638).
-# Uso: python seed_entrada.py   (se puede repetir: no duplica nada)
-from main import app, db, User, Card
+# Crea tu usuario y las entradas del diario (115626 y 115638).
+# Uso: python seed_entrada.py
+# Se puede repetir: no duplica entradas. Si el correo ya existe, se actualiza
+# su contraseña. El correo y la contraseña se piden al ejecutarlo (o se leen
+# de DIARIO_EMAIL y DIARIO_PASSWORD) para no dejarlos en el código.
+import os
+from getpass import getpass
 
-EMAIL = 'william@example.com'
-PASSWORD = '12345'
+from werkzeug.security import generate_password_hash
+
+from main import app, db, User, Card
 
 ENTRADAS = [
     {
@@ -30,25 +35,32 @@ Una clase es un molde que describe cómo es un objeto: qué datos tiene (atribut
 Flask lee los datos con una consulta, por ejemplo cards = Card.query.order_by(Card.id).all(), y los pasa a la plantilla con render_template('index.html', cards=cards). En el HTML, Jinja recorre la lista con un bucle: {% for el in cards %} ... {{ el.title }} ... {% endfor %}. Para guardar, el formulario envía los datos por POST, se crea un objeto Card y se usa db.session.add(card) y db.session.commit().
 
 3.5. Opinión personal
-Me gustó ver que un formulario de una página web termina guardando datos de verdad y que luego aparecen en el sitio. Lo más interesante fue que una clase de Python se convierte en una tabla sin escribir SQL. Lo más difícil fue entender el orden: crear el objeto, añadirlo a la sesión y hacer commit. También me gustó abrir el editor de SQLite y ver los cambios reflejados al instante en el sitio.""",
+Me gustó ver que un formulario de una página web termina guardando datos de verdad y que luego aparecen en el sitio. Lo más interesante fue que una clase de Python se convierte en una tabla sin escribir SQL. Lo más difícil fue entender el orden: crear el objeto, añadirlo a la sesión y hacer commit. También me gustó abrir el editor de SQLite y ver los cambios reflejados al instante en el sitio.""",  # noqa: E501
     },
     {
         'title': 'Errores',
         'subtitle': 'Errores encontrados y posibles mejoras',
-        'text': """Errores encontrados al probar el diario (local y en PythonAnywhere):
-1. Si falta la sesión y se abre /form_create directamente, la aplicación fallaba con KeyError porque buscaba session['user_email']. Se corrigió redirigiendo al login.
-2. Al registrar un correo que ya existe se crea un usuario duplicado y el login usa el primero que coincide.
-3. Si se abre /card/<id> con un id que no existe, hay que devolver 404 en lugar de un error interno.
-4. Si no se ha iniciado sesión, /index muestra una lista vacía en vez de mandar al login.
-5. Las rutas de CSS e imágenes son relativas (../static/...); en el despliegue conviene usar url_for('static', ...).
+        'text': """Probé el diario en local: registro, inicio de sesión, crear entradas, abrirlas, direcciones que no existen, entradas de otro usuario, formularios vacíos y código HTML en los campos. También lo miré en tamaño de celular.
 
-Mejoras posibles:
-- Guardar las contraseñas con hash (por ejemplo werkzeug.security) en lugar de texto plano.
-- Validar el correo único al registrarse y mostrar mensajes claros.
-- Botón para cerrar sesión, y para editar o borrar entradas.
-- Comprobar que cada tarjeta pertenece al usuario que la abre.
-- Mover la secret_key a una variable de entorno.
-- Diseño adaptable a móvil y paginación cuando haya muchas entradas.""",
+Errores que encontré y ya corregí:
+1. Se podía registrar dos veces el mismo correo. Ahora aparece un aviso.
+2. Se podían crear cuentas vacías y entradas con solo espacios. Ahora se validan los campos en el servidor.
+3. Las contraseñas se guardaban en texto plano. Ahora se guarda un hash con werkzeug.security.
+4. La secret_key estaba escrita en el código de un repositorio público. Ahora se lee de una variable de entorno.
+5. Sin iniciar sesión se abrían /index y /create. Ahora llevan a la página de inicio de sesión.
+6. En el celular la página de una entrada se veía diminuta, y las palabras muy largas se salían de las tarjetas.
+7. En el inicio de sesión y el registro no se veían los bordes de los campos.
+8. La primera línea del texto de cada entrada aparecía con una sangría que yo no había escrito.
+
+Lo que ya funcionaba: nadie puede abrir la entrada de otra persona, un número de entrada que no existe da error 404 y el HTML escrito en los campos se muestra como texto, sin ejecutarse.
+
+Ajustes y mejoras posibles:
+- Botón para cerrar sesión.
+- Poder editar y borrar entradas.
+- Guardar y mostrar la fecha de cada entrada.
+- Limitar la longitud del título y del subtítulo en el formulario.
+- Proteger los formularios contra envíos desde otras páginas (CSRF).
+- Mostrar las entradas por páginas cuando haya muchas.""",  # noqa: E501
     },
     {
         'title': 'Público objetivo',
@@ -60,18 +72,30 @@ Mejoras posibles:
 3. ¿En qué idioma estará? En español, porque el público principal es de Colombia y Latinoamérica. Más adelante se podría añadir una versión en inglés.
 4. ¿Qué finalidad tiene? Mostrar mis habilidades en Python y los proyectos que he hecho (bot de Discord, calculadora ecológica, generador de memes, diario del programador, clasificador de imágenes, traductor de voz y juego de pronunciación) y permitir que me contacten.
 
-Ideas de contenido: presentación breve, habilidades, proyectos con enlace a GitHub y formulario de contacto.
+Ideas de contenido: presentación breve, habilidades, filtro de proyectos por habilidad, enlace al código de cada proyecto en GitHub y formulario de contacto.
 
-Resumen: nuestro producto será atractivo para personas de habla hispana de entre 18 y 45 años que busquen un practicante o un miembro de equipo que realice tareas relacionadas con la programación en Python.""",
+Resumen: nuestro producto será atractivo para personas de habla hispana de entre 18 y 45 años que busquen un practicante o un miembro de equipo que realice tareas relacionadas con la programación en Python.""",  # noqa: E501
     },
 ]
 
+email = os.environ.get('DIARIO_EMAIL') or input('Correo para el diario: ')
+email = email.strip().lower()
+password = os.environ.get('DIARIO_PASSWORD') or getpass('Contraseña: ')
+if not email or not password.strip():
+    raise SystemExit('El correo y la contraseña no pueden estar vacíos.')
+
 with app.app_context():
-    if not User.query.filter_by(email=EMAIL).first():
-        db.session.add(User(email=EMAIL, password=PASSWORD))
+    usuario = User.query.filter_by(email=email).first()
+    if usuario is None:
+        usuario = User(email=email)
+        db.session.add(usuario)
+    usuario.password = generate_password_hash(password)
+
     for datos in ENTRADAS:
-        ya_existe = Card.query.filter_by(user_email=EMAIL, title=datos['title']).first()
+        ya_existe = Card.query.filter_by(
+            user_email=email, title=datos['title']).first()
         if not ya_existe:
-            db.session.add(Card(user_email=EMAIL, **datos))
+            db.session.add(Card(user_email=email, **datos))
     db.session.commit()
-    print('Usuario:', EMAIL, '| entradas:', Card.query.filter_by(user_email=EMAIL).count())
+    total = Card.query.filter_by(user_email=email).count()
+    print('Usuario:', email, '| entradas:', total)

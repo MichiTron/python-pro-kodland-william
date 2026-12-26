@@ -1,34 +1,62 @@
 # Despliegue en PythonAnywhere
 
-Pasos para publicar el diario (tarea de despliegue, parte teórica).
+Publica el diario en `https://TU_USUARIO.pythonanywhere.com`. En todo lo que
+sigue, el único cambio es `TU_USUARIO` por tu nombre de usuario.
 
-1. Crea una cuenta gratuita en https://www.pythonanywhere.com (plan "Beginner").
-2. Sube el proyecto: pestaña **Files**, crea la carpeta `diario` y sube `main.py`, `seed_entrada.py`, `requirements.txt`, `templates/` y `static/` (o clona tu repositorio de GitHub desde una consola **Bash**: `git clone <URL_DEL_REPO>`).
-3. En una consola Bash instala las dependencias:
-   `pip install --user flask flask_sqlalchemy`
-4. En la pestaña **Web**, pulsa **Add a new web app** y elige **Manual configuration** con la misma versión de Python que usaste en la consola.
-5. En la sección **Code** indica:
-   - Source code: `/home/TU_USUARIO/diario`
-   - Working directory: `/home/TU_USUARIO/diario`
-6. Abre el archivo WSGI (enlace en la sección **Code**, algo como `/var/www/TU_USUARIO_pythonanywhere_com_wsgi.py`), borra su contenido y pega:
+## 1. Cuenta
 
-```python
-import sys
+Crea una cuenta gratuita (plan "Beginner") en https://www.pythonanywhere.com
 
-# Ruta del proyecto en PythonAnywhere
-ruta = '/home/TU_USUARIO/diario'
-if ruta not in sys.path:
-    sys.path.insert(0, ruta)
+## 2. Código, dependencias y datos
 
-# PythonAnywhere busca una variable llamada "application"
-from main import app as application
+En la pestaña **Consoles** abre una consola **Bash** y ejecuta:
+
+```bash
+git clone https://github.com/MichiTron/python-pro-kodland-william.git
+cd ~/python-pro-kodland-william/M4-diario
+pip3.13 install --user -r requirements.txt
+python3.13 -c "import secrets; print(secrets.token_hex(32))" > ~/secret_key.txt
+python3.13 seed_entrada.py
 ```
 
-7. La base de datos se crea sola al importar `main.py` (`db.create_all()`). Para cargar el usuario de prueba y las entradas, ejecuta en la consola Bash: `cd ~/diario && python seed_entrada.py`.
-8. Pulsa **Reload** en la pestaña Web y abre `https://TU_USUARIO.pythonanywhere.com`.
-9. Si algo falla, revisa el **Error log** de la pestaña Web.
+El último comando pide el correo y la contraseña con los que entrarás al diario
+(la contraseña no se ve al escribirla) y crea las entradas. Repetirlo no las
+duplica; si repites el correo, solo cambia la contraseña.
 
-Recomendaciones:
-- Cambia `app.secret_key` por un valor propio y no lo subas a GitHub.
-- Tras cada cambio de código, vuelve a pulsar **Reload**.
-- Cambia la contraseña del usuario de prueba antes de compartir el enlace.
+## 3. Aplicación web
+
+1. Pestaña **Web**, botón **Add a new web app**.
+2. Elige **Manual configuration** y **Python 3.13**.
+3. En la sección **Code**, abre el enlace del archivo WSGI, borra su contenido,
+   pega lo siguiente y guarda:
+
+```python
+import os
+import sys
+
+USUARIO = 'TU_USUARIO'
+
+sys.path.insert(0, f'/home/{USUARIO}/python-pro-kodland-william/M4-diario')
+
+# La clave vive fuera del repositorio, en un archivo de tu cuenta
+with open(f'/home/{USUARIO}/secret_key.txt') as archivo:
+    os.environ['SECRET_KEY'] = archivo.read().strip()
+
+# PythonAnywhere busca una variable llamada "application"
+from main import app as application  # noqa: E402
+```
+
+4. Vuelve a la pestaña **Web**, pulsa **Reload** y abre
+   `https://TU_USUARIO.pythonanywhere.com`
+
+La base de datos se crea sola en `M4-diario/instance/diary.db`.
+
+## Si algo falla
+
+- Revisa el **Error log** de la pestaña Web.
+- Si no aparece Python 3.13, en **Account**, pestaña **System Image**, cambia a
+  la imagen más reciente.
+- Para actualizar el código:
+  `cd ~/python-pro-kodland-william && git pull`, y luego **Reload**.
+- La cuenta gratuita desactiva la web pasado un tiempo: la pestaña **Web**
+  muestra la fecha y el botón para prolongarla.

@@ -1,4 +1,6 @@
 # Tarea #4. Función de login a pegar en el editor (115631)
+# Es solo un fragmento: los nombres se definen en el editor de la tarea
+# flake8: noqa
 @app.route('/', methods=['GET', 'POST'])
 def login():
     error = ''
