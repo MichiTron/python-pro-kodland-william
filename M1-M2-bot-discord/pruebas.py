@@ -16,6 +16,8 @@ def respuesta(comando, *args, **kwargs):
 assert len(gen_pass(12)) == 12
 assert len(roll_dice("3d6")) == 3
 assert respuesta(bot.add, 2, 3) == [5]
+clave = respuesta(bot.password, 12)[0]
+assert len(clave) == 14 and clave[0] == clave[-1] == "`"
 assert respuesta(bot.heh, 3) == ["hehehe"]
 assert len(respuesta(bot.heh, 1000)[0]) == 2000
 for malo in (-1, 0, 1001):

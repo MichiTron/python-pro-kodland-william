@@ -9,4 +9,6 @@ for casa in (1, 2, 3):
             ruta = f"/{casa}/{lamparas}/{aparatos}"
             assert "kWh" in cliente.get(ruta).get_data(as_text=True), ruta
 
+assert cliente.get(f"/1/{'9' * 400}/1").status_code == 404
+
 print("Todas las pruebas pasaron.")

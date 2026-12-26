@@ -9,7 +9,7 @@ app = Flask(__name__)
 def index():
     if request.method == 'POST':
         # obtener la imagen seleccionada
-        selected_image = request.form.get('image-selector')
+        selected_image = request.form.get('image-selector') or 'logo.svg'
 
         # Asignación #2. Recepción del texto
         text_top = request.form.get('textTop')

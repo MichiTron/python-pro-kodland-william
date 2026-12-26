@@ -42,6 +42,7 @@ ana.post('/form_create', data=dict(vacia, title='<script>x</script>'))
 pagina = ana.get('/card/1').get_data(as_text=True)
 assert '<script>' not in pagina and '&lt;script&gt;' in pagina
 assert ana.get('/card/99').status_code == 404
+assert ana.get('/card/' + '9' * 25).status_code == 404
 assert registrar_y_entrar('luis@example.com').get('/card/1').status_code == 404
 
 print('Todas las pruebas pasaron')

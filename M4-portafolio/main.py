@@ -16,26 +16,34 @@ HABILIDADES = [
      'info': 'SQLite y SQLAlchemy con Flask.'},
 ]
 
+REPOSITORIO = ('https://github.com/MichiTron/python-pro-kodland-william'
+               '/tree/main/')
+
 # Proyectos: cada uno indica con qué habilidades se relaciona
 PROYECTOS = [
     {'nombre': 'Bot de Discord', 'skills': ['python', 'discord'],
-     'info': 'Bot que responde comandos y eventos en un servidor.', 'url': ''},
+     'info': 'Bot que responde comandos y eventos en un servidor.',
+     'url': REPOSITORIO + 'M1-M2-bot-discord'},
     {'nombre': 'Calculadora ecológica', 'skills': ['python', 'html'],
-     'info': 'Calcula el impacto ambiental de hábitos diarios.',
-     'url': ''},
-    {'nombre': 'Generador de memes', 'skills': ['python'],
-     'info': 'Cambia el fondo de una imagen y le añade un pie de foto.',
-     'url': ''},
+     'info': 'Estima el consumo de energía de una casa según su tamaño, '
+             'las luces y los aparatos.',
+     'url': REPOSITORIO + 'M3-flask/calculadora-eco'},
+    {'nombre': 'Generador de memes', 'skills': ['python', 'html'],
+     'info': 'Página para elegir una imagen y ponerle texto arriba y abajo.',
+     'url': REPOSITORIO + 'M3-flask/meme-generator'},
     {'nombre': 'Diario del programador', 'skills': ['python', 'html', 'db'],
      'info': 'Sitio con Flask y SQLite para guardar apuntes '
-             'con usuario y contraseña.', 'url': ''},
+             'con usuario y contraseña.',
+     'url': REPOSITORIO + 'M4-diario'},
     {'nombre': 'Bot clasificador de imágenes', 'skills': ['python', 'discord'],
-     'info': 'Bot que recibe una foto y dice qué contiene.', 'url': ''},
+     'info': 'Bot que recibe una foto y dice qué animal aparece.',
+     'url': REPOSITORIO + 'M7-bot-clasificador'},
     {'nombre': 'Traductor de voz', 'skills': ['python'],
-     'info': 'Escucha una frase y la traduce a otro idioma.', 'url': ''},
+     'info': 'Escucha una frase y la traduce a otro idioma.',
+     'url': REPOSITORIO + 'M7-traductor-voz'},
     {'nombre': 'Juego de pronunciación', 'skills': ['python'],
      'info': 'Juego para practicar la pronunciación de palabras en inglés.',
-     'url': ''},
+     'url': REPOSITORIO + 'M7-juego-pronunciacion'},
 ]
 
 # Datos del formulario de contacto guardados en variables

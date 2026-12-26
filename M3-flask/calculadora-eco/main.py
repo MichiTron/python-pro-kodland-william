@@ -18,7 +18,8 @@ def index():
 
 # La segunda página
 # int: evita inyectar texto en los enlaces de las plantillas
-@app.route('/<int:size>')
+# max: un número gigante en la URL responde 404 en vez de fallar
+@app.route('/<int(max=1000):size>')
 def lights(size):
     return render_template(
                             'lights.html', 
@@ -26,7 +27,7 @@ def lights(size):
                            )
 
 # La tercera página
-@app.route('/<int:size>/<int:lights>')
+@app.route('/<int(max=1000):size>/<int(max=1000):lights>')
 def electronics(size, lights):
     return render_template(
                             'electronics.html',
@@ -35,7 +36,8 @@ def electronics(size, lights):
                            )
 
 # Cálculo
-@app.route('/<int:size>/<int:lights>/<int:device>')
+@app.route('/<int(max=1000):size>/<int(max=1000):lights>'
+           '/<int(max=1000):device>')
 def end(size, lights, device):
     return render_template('end.html', 
                             result=result_calculate(size,

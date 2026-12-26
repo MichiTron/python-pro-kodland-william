@@ -103,7 +103,8 @@ def index():
 
 
 # Ejecutar la página con la tarjeta
-@app.route('/card/<int:id>')
+# max: con un número más grande SQLite falla; así responde 404
+@app.route('/card/<int(max=2147483647):id>')
 def card(id):
     # Tarea #2. Mostrando la tarjeta correcta por su id
     # solo el dueño puede ver su tarjeta

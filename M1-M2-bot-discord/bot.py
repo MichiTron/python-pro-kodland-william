@@ -60,7 +60,8 @@ async def password(ctx, length: int = 10):
     if not 1 <= length <= 100:
         await ctx.send("La longitud debe estar entre 1 y 100.")
         return
-    await ctx.send(gen_pass(length))
+    # Entre comillas invertidas Discord no convierte los * en cursiva
+    await ctx.send(f"`{gen_pass(length)}`")
 
 
 @bot.command()
