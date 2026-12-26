@@ -36,7 +36,7 @@ Proyecto elegido: el bot del clima,
 
 | Medida | Antes | Después |
 | --- | --- | --- |
-| Líneas del archivo | 412 | 171 |
+| Líneas del archivo | 412 | 177 |
 | Funciones | 2 | 8 |
 | Función más larga (`clima`) | 364 líneas | 23 líneas |
 | Avisos de flake8 | 27 (E303) | 0 |
