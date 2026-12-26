@@ -12,13 +12,13 @@ for recurso in ("punkt", "punkt_tab", "stopwords", "wordnet"):
 
 
 def summarization(text, n_sentences=3, language="english"):
-    """Devuelve un resumen con las n frases mas relevantes, en su orden original."""
+    """Devuelve un resumen con las n frases más relevantes, en su orden original."""
     sentences = sent_tokenize(text, language=language)
     if len(sentences) <= n_sentences:
         return text
 
     stop_words = set(stopwords.words(language))
-    # WordNet solo lematiza ingles; en otros idiomas se usa la palabra tal cual.
+    # WordNet solo lematiza inglés; en otros idiomas se usa la palabra tal cual.
     lemmatizer = WordNetLemmatizer() if language == "english" else None
 
     def clean_words(sentence):
@@ -29,7 +29,7 @@ def summarization(text, n_sentences=3, language="english"):
     words_per_sentence = [clean_words(s) for s in sentences]
     frequencies = Counter(w for words in words_per_sentence for w in words)
 
-    # Puntuacion: suma de frecuencias normalizada por longitud (no favorece frases largas).
+    # Puntuación: suma de frecuencias normalizada por longitud (no favorece frases largas).
     scores = {}
     for i, words in enumerate(words_per_sentence):
         if words:
@@ -48,10 +48,10 @@ if __name__ == "__main__":
         "Researchers keep improving artificial intelligence every year."
     )
     texto_es = (
-        "La inteligencia artificial esta cambiando el mundo. Los modelos de aprendizaje automatico aprenden patrones de los datos. "
+        "La inteligencia artificial está cambiando el mundo. Los modelos de aprendizaje automático aprenden patrones de los datos. "
         "Muchas empresas usan la inteligencia artificial para automatizar tareas. Ayer hizo buen tiempo. "
-        "Los datos son el combustible del aprendizaje automatico, y mejores datos dan mejores modelos. "
-        "Los investigadores mejoran la inteligencia artificial cada ano."
+        "Los datos son el combustible del aprendizaje automático, y mejores datos dan mejores modelos. "
+        "Los investigadores mejoran la inteligencia artificial cada año."
     )
     print(summarization(texto_en, 2))
     print(summarization(texto_es, 2, language="spanish"))

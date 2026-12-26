@@ -1,4 +1,5 @@
 discord.py
 tensorflow
+tf_keras
 pillow
 numpy

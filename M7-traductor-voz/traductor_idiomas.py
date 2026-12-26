@@ -1,4 +1,4 @@
-import sounddevice as sd # Me voy a matar ☠️
+import sounddevice as sd
 from scipy.io.wavfile import write
 import speech_recognition as sr
 from googletrans import Translator, LANGUAGES
@@ -8,17 +8,17 @@ SEGUNDOS = 5
 
 
 def grabar_audio(archivo="output.wav"):
-    """Graba SEGUNDOS segundos del microfono y los guarda en un .wav."""
+    """Graba SEGUNDOS segundos del micrófono y los guarda en un .wav."""
     print("Habla ahora...")
     audio = sd.rec(int(SEGUNDOS * FS), samplerate=FS, channels=1, dtype="int16")
     sd.wait()
     write(archivo, FS, audio)
-    print("Grabacion completa, ahora reconociendo...")
+    print("Grabación completa, ahora reconociendo...")
     return archivo
 
 
 def reconocer(archivo):
-    """Devuelve el texto reconocido en espanol, o None si falla."""
+    """Devuelve el texto reconocido en español, o None si falla."""
     recognizer = sr.Recognizer()
     with sr.AudioFile(archivo) as source:
         audio_data = recognizer.record(source)
@@ -37,12 +37,12 @@ def traducir(texto, lang):
 
 
 def pedir_idioma():
-    """Pregunta el codigo de idioma hasta que sea valido."""
+    """Pregunta el código de idioma hasta que sea valido."""
     while True:
         lang = input("¿A qué idioma debo traducir? (ej., 'en' – inglés, 'it' – italiano): ").strip().lower()
         if lang in LANGUAGES:
             return lang
-        print("Codigo de idioma no valido, intenta de nuevo.")
+        print("Código de idioma no válido, intenta de nuevo.")
 
 
 def main():
@@ -52,10 +52,18 @@ def main():
 
     while True:
         lang = pedir_idioma()
-        texto = reconocer(grabar_audio())
+        try:
+            archivo = grabar_audio()
+        except sd.PortAudioError:
+            print("No se encontró un micrófono. Conéctalo e intenta de nuevo.")
+            break
+        texto = reconocer(archivo)
         if texto:
             print("Dijiste:", texto)
-            print(f"Traduccion al {lang}:", traducir(texto, lang))
+            try:
+                print(f"Traducción al {lang}:", traducir(texto, lang))
+            except Exception:  # googletrans no define sus propios errores
+                print("No se pudo traducir: revisa tu conexión a internet.")
         if input("¿Traducir otra frase? (s/n): ").strip().lower() == "n":
             break
 

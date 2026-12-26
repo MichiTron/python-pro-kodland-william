@@ -1,6 +1,11 @@
-from keras.models import load_model
 from PIL import Image, ImageOps
 import numpy as np
+
+# TensorFlow 2.16+ necesita tf_keras para abrir los .h5 de Teachable Machine
+try:
+    from tf_keras.models import load_model
+except ImportError:
+    from keras.models import load_model
 
 
 def get_class(model_path, labels_path, image_path):

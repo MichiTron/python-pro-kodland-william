@@ -25,7 +25,7 @@ Si ocurren, se añaden más fotos a la clase confundida y se vuelve a entrenar.
 ## Resumen de progreso (115695)
 
 1. **¿Hubo algo que no conseguí?** El entrenamiento y la prueba real con el modelo exportado dependen de Teachable Machine y de TensorFlow;
-   en este repositorio solo se pudo comprobar la lógica con modelos simulados, no la precisión real.
+   para el clasificador de residuos solo se pudo comprobar la lógica con modelos simulados, no la precisión real.
 2. **¿Qué fue lo más difícil?** Manejar casos límite: archivos que faltan, imágenes corruptas y decidir qué hacer cuando el modelo no está seguro.
 3. **¿Cuál es la mejor característica?** El umbral de confianza configurable y el informe CSV, que dejan la decisión dudosa a una persona.
 4. **¿Cuál fue mi parte favorita?** Pasar de un script de una sola foto a una herramienta para un público real, pensando en qué necesita esa persona.

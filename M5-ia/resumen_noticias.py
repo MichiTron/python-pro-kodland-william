@@ -12,7 +12,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (tarea-escolar-kodland)"}
 
 
 def extraer_texto(url):
-    """Descarga la pagina y une el texto de todos los parrafos <p>."""
+    """Descarga la página y une el texto de todos los párrafos <p>."""
     respuesta = requests.get(url, headers=HEADERS, timeout=30)
     respuesta.raise_for_status()
     soup = BeautifulSoup(respuesta.text, "html.parser")

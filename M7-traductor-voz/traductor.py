@@ -1,5 +1,4 @@
 import sounddevice as sd
-import numpy as np
 from scipy.io.wavfile import write
 import speech_recognition as sr
 from googletrans import Translator
@@ -8,10 +7,13 @@ FS = 44100  # frecuencia de muestreo
 SEGUNDOS = 5
 
 print("Habla ahora...")
-audio = sd.rec(int(SEGUNDOS * FS), samplerate=FS, channels=1, dtype="int16")
-sd.wait()
+try:
+    audio = sd.rec(int(SEGUNDOS * FS), samplerate=FS, channels=1, dtype="int16")
+    sd.wait()
+except sd.PortAudioError:
+    raise SystemExit("No se encontró un micrófono. Conéctalo e intenta de nuevo.")
 write("output.wav", FS, audio)
-print("Grabacion completa, ahora reconociendo...")
+print("Grabación completa, ahora reconociendo...")
 
 recognizer = sr.Recognizer()
 with sr.AudioFile("output.wav") as source:
@@ -21,9 +23,11 @@ try:
     text = recognizer.recognize_google(audio_data, language="es")
     print("Dijiste:", text)
 
-    translator = Translator()
-    translated = translator.translate(text, dest="en")
-    print("Traduccion al ingles:", translated.text)
+    try:
+        translated = Translator().translate(text, dest="en")
+        print("Traducción al inglés:", translated.text)
+    except Exception:  # googletrans no define sus propios errores
+        print("No se pudo traducir: revisa tu conexión a internet.")
 except sr.UnknownValueError:
     print("No se pudo entender el audio.")
 except sr.RequestError as e:

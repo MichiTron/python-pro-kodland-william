@@ -11,7 +11,12 @@ RECOMENDACIONES = {
 
 def detect_bird(image_path, model_path, labels_path):
     """Devuelve (nombre_clase, probabilidad) para la imagen dada."""
-    from keras.models import load_model  # import tardío: TensorFlow es pesado
+    # TensorFlow 2.16+ necesita tf_keras para abrir los .h5 de Teachable
+    # Machine. El import va aquí porque TensorFlow es pesado.
+    try:
+        from tf_keras.models import load_model
+    except ImportError:
+        from keras.models import load_model
 
     np.set_printoptions(suppress=True)
     model = load_model(model_path, compile=False)

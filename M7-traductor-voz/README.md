@@ -1,17 +1,21 @@
 # Traductor de voz
 
-Tareas: 160512 (Agregar traduccion de texto) y 160514 (seleccionar el idioma de traduccion).
+Tareas: 160512 (Agregar traducción de texto) y 160514 (seleccionar el idioma de traduccion).
 
-- `traductor.py`: graba 5 s, reconoce el espanol y traduce al ingles.
-- `traductor_idiomas.py`: imprime los idiomas soportados, pide el codigo de idioma (lo valida),
+- `traductor.py`: graba 5 s, reconoce el español y traduce al inglés.
+- `traductor_idiomas.py`: imprime los idiomas soportados, pide el código de idioma (lo valida),
   traduce y permite repetir sin reiniciar (salir con `n`).
 
-## Ejecucion
+## Ejecución
+
+`googletrans 4.0.0-rc1` importa el módulo `cgi`, que Python 3.13 eliminó; el paquete `legacy-cgi` lo repone.
+No instalar un `googletrans` más nuevo: desde la 4.0.2 `translate` es asíncrono y estos scripts no funcionan.
 
 ```
 pip install sounddevice scipy numpy SpeechRecognition googletrans==4.0.0-rc1
+pip install legacy-cgi        (solo con Python 3.13 o posterior)
 python traductor.py
 python traductor_idiomas.py
 ```
 
-Requiere microfono y conexion a internet.
+Requiere micrófono y conexión a internet.

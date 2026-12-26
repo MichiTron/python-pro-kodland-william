@@ -17,7 +17,7 @@ def agregar_pie_de_foto(ruta_imagen, texto, ruta_salida):
     color = (255, 255, 255)  # blanco (B, G, R)
     thickness = 2
 
-    # Tamano del texto para centrarlo horizontalmente y dejarlo abajo con un margen
+    # Tamaño del texto para centrarlo horizontalmente y dejarlo abajo con un margen
     (ancho_texto, alto_texto), base = cv2.getTextSize(texto, font, font_scale, thickness)
     alto, ancho = image.shape[:2]
     x = (ancho - ancho_texto) // 2
