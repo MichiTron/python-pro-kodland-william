@@ -37,11 +37,16 @@ pip install -r requirements.txt
 
 `tf_keras` es necesario porque TensorFlow 2.16 o posterior no abre por sí solo el `keras_model.h5` de Teachable Machine.
 
-Define el token del bot:
+Define el token del bot. En Windows cmd:
 
 ```
-set DISCORD_TOKEN=TU_TOKEN_AQUI        (Windows cmd)
-$env:DISCORD_TOKEN="TU_TOKEN_AQUI"     (PowerShell)
+set DISCORD_TOKEN=TU_TOKEN_AQUI
+```
+
+En PowerShell:
+
+```
+$env:DISCORD_TOKEN="TU_TOKEN_AQUI"
 ```
 
 ## Uso

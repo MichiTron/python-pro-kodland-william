@@ -114,9 +114,13 @@ def grabar_audio(archivo="output.wav"):
     import sounddevice as sd
     from scipy.io.wavfile import write
     print("Habla ahora...")
-    audio = sd.rec(int(SEGUNDOS * FS), samplerate=FS, channels=1,
-                   dtype="int16")
-    sd.wait()
+    try:
+        audio = sd.rec(int(SEGUNDOS * FS), samplerate=FS, channels=1,
+                       dtype="int16")
+        sd.wait()
+    except sd.PortAudioError:
+        raise SystemExit(
+            "No se encontró un micrófono. Conéctalo e intenta de nuevo.")
     write(archivo, FS, audio)
     return archivo
 

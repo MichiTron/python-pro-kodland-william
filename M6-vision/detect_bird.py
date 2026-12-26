@@ -45,6 +45,10 @@ if __name__ == "__main__":
     import sys
 
     ruta = sys.argv[1] if len(sys.argv) > 1 else "ave.jpg"
-    nombre, prob = detect_bird(ruta, "modelo_aves/keras_model.h5", "modelo_aves/labels.txt")
+    try:
+        nombre, prob = detect_bird(ruta, "modelo_aves/keras_model.h5",
+                                   "modelo_aves/labels.txt")
+    except OSError as error:  # falta un archivo o no es una imagen
+        raise SystemExit(f"No pude leer la imagen o el modelo: {error}")
     print(f"Ave: {nombre} ({prob:.1%})")
     print("Puedes darle:", recomendar(nombre))

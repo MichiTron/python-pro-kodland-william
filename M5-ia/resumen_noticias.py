@@ -21,7 +21,8 @@ def extraer_texto(url):
 
 
 def main(entrada="noticias.csv", salida="resumenes.csv", n_frases=5):
-    with open(entrada, newline="", encoding="utf-8") as f:
+    # utf-8-sig también lee los CSV que guarda Excel
+    with open(entrada, newline="", encoding="utf-8-sig") as f:
         filas = list(csv.DictReader(f))
 
     resultados = []

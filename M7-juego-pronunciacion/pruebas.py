@@ -1,4 +1,5 @@
 """Pruebas sin micrófono, sin red y sin sonido: python pruebas.py"""
+import sys
 from unittest.mock import MagicMock, patch
 
 import juego
@@ -20,6 +21,20 @@ def probar_sin_motor():
     """Si pyttsx3 falla, hablar() avisa y no lanza ningún error."""
     with patch("pyttsx3.Engine", side_effect=RuntimeError("sin motor")):
         juego.hablar("hola", "es")
+
+
+def probar_sin_microfono():
+    """Sin micrófono el juego termina con un aviso, no con un error."""
+    sd = MagicMock(PortAudioError=OSError)
+    sd.rec.side_effect = OSError("sin micrófono")
+    with patch.dict(sys.modules, {"sounddevice": sd,
+                                  "scipy.io.wavfile": MagicMock()}):
+        try:
+            juego.grabar_audio()
+        except SystemExit as salida:
+            assert "micrófono" in str(salida)
+        else:
+            raise AssertionError("debía avisar de que no hay micrófono")
 
 
 def probar_partida():
@@ -45,5 +60,6 @@ if __name__ == "__main__":
     juego.autotest()
     probar_voces()
     probar_sin_motor()
+    probar_sin_microfono()
     probar_partida()
     print("pruebas ok")

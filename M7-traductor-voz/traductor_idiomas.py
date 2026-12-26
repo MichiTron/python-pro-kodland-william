@@ -37,7 +37,7 @@ def traducir(texto, lang):
 
 
 def pedir_idioma():
-    """Pregunta el código de idioma hasta que sea valido."""
+    """Pregunta el código de idioma hasta que sea válido."""
     while True:
         lang = input("¿A qué idioma debo traducir? (ej., 'en' – inglés, 'it' – italiano): ").strip().lower()
         if lang in LANGUAGES:

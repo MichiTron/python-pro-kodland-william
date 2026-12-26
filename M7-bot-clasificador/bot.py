@@ -3,6 +3,7 @@ import os
 
 import discord
 from discord.ext import commands
+from PIL import Image
 
 from model import get_class
 
@@ -50,13 +51,14 @@ async def check(ctx):
         file_name = os.path.basename(attachment.filename)  # evita rutas como ../
         # El id evita que dos fotos con el mismo nombre se pisen
         path = f"./images/{attachment.id}_{file_name}"
-        await attachment.save(path)
 
-        # to_thread: el modelo tarda y no debe congelar el bot
         try:
+            await attachment.save(path)
+            # to_thread: el modelo tarda y no debe congelar el bot
             clase, confianza = await asyncio.to_thread(
                 get_class, MODEL_PATH, LABELS_PATH, path)
-        except OSError:  # PIL no puede abrir el archivo
+        except (OSError, Image.DecompressionBombError):
+            # No se pudo guardar, no es una imagen o es gigantesca
             await ctx.send(f"No pude leer {file_name}. ¿Seguro que es una imagen?")
             continue
         if confianza < UMBRAL:

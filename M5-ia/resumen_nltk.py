@@ -1,5 +1,4 @@
-"""M5-ia 115660 - Funcion summarization: resumen extractivo con NLTK."""
-import string
+"""M5-ia 115660 - Función summarization: resumen extractivo con NLTK."""
 from collections import Counter
 
 import nltk
