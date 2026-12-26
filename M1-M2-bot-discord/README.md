@@ -48,3 +48,8 @@ python bot.py
 - `bot.py`: comandos del bot.
 - `bot_logic.py`: funciones (`gen_pass`, `flip_coin`, `random_emoji`, `roll_dice` y las de las APIs).
 - `pruebas.py`: pruebas sin red ni conexión a Discord (`python pruebas.py`).
+
+## Aviso sobre `$pass`
+
+Es un ejercicio del curso: la contraseña se ve en el canal y sale de `random`,
+que no está pensado para seguridad. No conviene usarla en cuentas reales.
