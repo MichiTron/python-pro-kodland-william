@@ -48,7 +48,13 @@ ESTADO_DESCONOCIDO = "condición meteorológica desconocida"
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix="$", intents=intents)
+# Sin menciones: el bot repite la ciudad que escriben y no debe servir
+# para avisar a @everyone
+bot = commands.Bot(
+    command_prefix="$",
+    intents=intents,
+    allowed_mentions=discord.AllowedMentions.none(),
+)
 
 
 def consultar_api(url, parametros):

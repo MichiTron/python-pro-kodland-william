@@ -14,7 +14,12 @@ DIAS = ["Hoy", "Mañana", "Pasado mañana"]
 intents = discord.Intents.default()
 intents.message_content = True
 # help_command=None para escribir nuestro propio !help en español
-bot = commands.Bot(command_prefix="!", intents=intents, help_command=None)
+bot = commands.Bot(
+    command_prefix="!",
+    intents=intents,
+    help_command=None,
+    allowed_mentions=discord.AllowedMentions.none(),
+)
 # El saludo es el mismo de la primera versión
 bot.add_command(start)
 
