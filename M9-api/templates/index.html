@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorador de Música</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Explorador de Música</h1>
+    <form id="f">
+      <input id="q" placeholder="Busca un artista, canción o álbum…"
+             aria-label="Texto a buscar" maxlength="60" autofocus required>
+      <select id="tipo" aria-label="Tipo de búsqueda">
+        <option value="artist">Artistas</option>
+        <option value="track">Canciones</option>
+        <option value="album">Álbumes</option>
+      </select>
+      <button>Buscar</button>
+    </form>
+  </header>
+  <main id="out"><p class="msg">Escribe algo para empezar.</p></main>
+
+  <script src="{{ url_for('static', filename='js/musica.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de revisión de código</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+  <link rel="stylesheet" href="checklist.css">
+</head>
+<body>
+<main class="hoja">
+  <header>
+    <h1>Hoja de revisión de código</h1>
+    <p class="entrada">Para revisar el proyecto de un compañero, o el propio
+      con ojos de otra persona. Se marca solo lo que se ha comprobado de
+      verdad.</p>
+    <div class="avance">
+      <p><strong id="total">0</strong> de <span id="maximo">26</span>
+        puntos comprobados</p>
+      <progress id="barra" value="0" max="26"
+                aria-label="Avance total de la revisión"></progress>
+      <button type="button" id="borrar">Borrar marcas</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Funciona <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>Hace lo que pide el enunciado, probado de principio a fin.</span></label></li>
+      <li><label><input type="checkbox"><span>Se probaron casos normales, límites y con errores (vacío, enorme, sin red).</span></label></li>
+      <li><label><input type="checkbox"><span>Cuando algo falla, muestra un mensaje claro en lugar de romperse.</span></label></li>
+      <li><label><input type="checkbox"><span>Hay pruebas que se ejecutan con un solo comando.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Se entiende <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>Los nombres dicen qué guardan o qué hacen, sin tener que adivinar.</span></label></li>
+      <li><label><input type="checkbox"><span>Cada función hace una sola cosa y cabe en la pantalla.</span></label></li>
+      <li><label><input type="checkbox"><span>Los comentarios explican el porqué y no repiten el código.</span></label></li>
+      <li><label><input type="checkbox"><span><code>flake8</code> termina sin avisos (PEP 8).</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Se puede cambiar <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>No hay bloques copiados y pegados que deban ser una función.</span></label></li>
+      <li><label><input type="checkbox"><span>Python, plantillas, CSS y JavaScript están en sus propios archivos.</span></label></li>
+      <li><label><input type="checkbox"><span>Los números importantes son constantes con nombre.</span></label></li>
+      <li><label><input type="checkbox"><span>No quedan pruebas sueltas, código comentado ni archivos temporales.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Es seguro <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>No hay claves ni tokens en el código ni en el historial de Git.</span></label></li>
+      <li><label><input type="checkbox"><span>Lo que escribe el usuario se valida: tipo, tamaño y contenido.</span></label></li>
+      <li><label><input type="checkbox"><span>El texto de fuera se escapa antes de mostrarlo en la página (XSS).</span></label></li>
+      <li><label><input type="checkbox"><span><code>debug=True</code> está quitado antes de compartir.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Listo para compartir <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>El README explica cómo instalar, ejecutar y probar.</span></label></li>
+      <li><label><input type="checkbox"><span>Las dependencias están anotadas y no sobra ninguna.</span></label></li>
+      <li><label><input type="checkbox"><span>Se puede usar solo con el teclado y el texto se lee bien.</span></label></li>
+      <li><label><input type="checkbox"><span>Tiene algo propio: un detalle que lo distingue de otro proyecto igual.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="nuevo">
+    <h2>Cómo dar el comentario <span class="cuenta"></span></h2>
+    <ul>
+      <li><label><input type="checkbox"><span>Empieza por algo que está bien hecho, y dice cuál.</span></label></li>
+      <li><label><input type="checkbox"><span>Es específico: archivo, línea y variable.</span></label></li>
+      <li><label><input type="checkbox"><span>Habla del código, no de la persona que lo escribió.</span></label></li>
+      <li><label><input type="checkbox"><span>Propone una solución concreta, con un ejemplo de código.</span></label></li>
+      <li><label><input type="checkbox"><span>Separa lo urgente de lo que es solo una preferencia.</span></label></li>
+      <li><label><input type="checkbox"><span>Lo que no se entiende se pregunta, sin dar por hecho que está mal.</span></label></li>
+    </ul>
+  </section>
+
+  <p class="sello" id="sello" role="status"></p>
+</main>
+<script src="checklist.js"></script>
+</body>
+</html>
