@@ -11,6 +11,7 @@ python sintesis-de-voz.py
 
 Comandos: `voces`, `voz 0`, `rate 180`, `volume 0.8` y `salir`.
 
-Limitación conocida: en Windows, con `pyttsx3` 2.99, solo se oye la primera
-frase porque siempre reutiliza el mismo motor. La versión corregida y ordenada
-en funciones está en [M9-sintesis-voz](../M9-sintesis-voz/).
+En Windows, con `pyttsx3` 2.99, al principio solo se oía la primera frase porque
+se reutilizaba el mismo motor. Ahora se crea uno por frase. La aplicación
+completa que salió de este programa está en
+[M9-sintesis-voz](../M9-sintesis-voz/).

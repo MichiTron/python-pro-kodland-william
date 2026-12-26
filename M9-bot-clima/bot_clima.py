@@ -14,6 +14,8 @@ URL_CLIMA = "https://wttr.in/"
 # %h humedad y %w viento
 FORMATO = "%C, temperatura %t, sensación %f, humedad %h, viento %w"
 ESPERA_MAXIMA = 15  # segundos
+# Discord rechaza los mensajes de más de 2000 caracteres
+MAX_LETRAS = 100
 
 # El motor de voz no admite dos lecturas a la vez
 turno_de_voz = threading.Lock()
@@ -46,6 +48,9 @@ def consultar_wttr(ciudad, formato):
 
 def obtener_clima(ciudad):
     texto = consultar_wttr(ciudad, FORMATO).text.strip()
+    # Palabras como moon abren una página especial de wttr.in, no una ciudad
+    if "\n" in texto:
+        raise LookupError(ciudad)
     # Sin las flechas del viento, que la voz no lee bien
     texto = "".join(letra for letra in texto if letra not in "←↑→↓↖↗↘↙")
     return f"El tiempo en {ciudad}: {texto}."
@@ -66,6 +71,9 @@ def hablar(texto, ajustar=None):
 
 async def responder(ctx, obtener, ciudad, ajustar=None):
     """Envía el texto que devuelve obtener(ciudad) y lo dice en voz alta."""
+    if len(ciudad) > MAX_LETRAS:
+        await ctx.send(f"El nombre es muy largo: máximo {MAX_LETRAS} letras.")
+        return
     try:
         # requests y pyttsx3 bloquean: en otro hilo el bot sigue respondiendo
         texto = await asyncio.to_thread(obtener, ciudad)

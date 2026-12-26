@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 root = tk.Tk()
 root.title("Weather Application")
-root.geometry("500x750")
+root.geometry("500x820")
 root.configure(bg="white")
 root.resizable(False, False)
 
@@ -197,6 +197,10 @@ def display_colored_ascii(art, description=""):
         (len(line) for line in lines),
         default=0
     )
+
+    # Same width in every line: centering them one by one would
+    # deform the drawing
+    art = "\n".join(line.ljust(max_width) for line in lines)
 
     # Parse ANSI colors
     current_color = "default"
@@ -522,20 +526,16 @@ def fetch_weather(city):
 
     except requests.exceptions.RequestException as error:
 
-        root.after(
-            0,
-            lambda: show_error(
-                f"Connection error:\n{error}"
-            )
-        )
+        # The text is built here because Python deletes `error`
+        # before the main thread runs show_error
+        root.after(0, show_error, f"Connection error:\n{error}")
 
     except (KeyError, IndexError, ValueError) as error:
 
         root.after(
             0,
-            lambda: show_error(
-                f"Could not process weather data:\n{error}"
-            )
+            show_error,
+            f"Could not process weather data:\n{error}"
         )
 
 

@@ -63,6 +63,15 @@ assert aviso.args[0] == "No se pudo consultar la ubicación."
 [aviso] = ejecutar_comando({"results": [LIMA]}, requests.ConnectionError())
 assert aviso.args[0] == "No se pudo obtener la información meteorológica."
 
+ctx = mock.AsyncMock()
+asyncio.run(bot.clima.callback(ctx, ciudad="a" * 1990))
+assert "muy largo" in ctx.send.call_args.args[0]
+
+falta = bot.commands.MissingRequiredArgument(
+    mock.Mock(displayed_name="ciudad"))
+asyncio.run(bot.on_command_error(ctx, falta))
+assert "Falta la ciudad" in ctx.send.call_args.args[0]
+
 with contextlib.redirect_stdout(io.StringIO()) as salida:
     import puntos_casas  # noqa: E402, F401
 assert salida.getvalue() == (

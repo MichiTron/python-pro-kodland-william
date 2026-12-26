@@ -55,6 +55,8 @@ with api_falsa({"tracks": [], "items": []}):
 with api_falsa({"otra": 1}):
     assert cliente.get("/api/buscar?q=muse").status_code == 502
     assert cliente.get("/api/artista/amart_1/albumes").status_code == 502
+with api_falsa({"artists": {}}):
+    assert cliente.get("/api/buscar?q=muse").status_code == 502
 
 musica._buscar_cache.cache_clear()
 with patch.object(musica.requests, "get",

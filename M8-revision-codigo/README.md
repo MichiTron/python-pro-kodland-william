@@ -3,7 +3,7 @@
 | Archivo | Actividad | Contenido |
 |---|---|---|
 | `CHECKLIST.md` | 132065 | Lista de comprobación escrita en clase |
-| `checklist.html`, `.css`, `.js` | 132068 | La lista convertida en página |
+| `checklist.html`, `.css`, `.js` | 132068 | Hoja de revisión en una página: la lista resumida y reescrita |
 | `REVISION.md` | 132066 | Revisión del Explorador de Música |
 | `MEJORAS.md` | 132069 | Sugerencias aplicadas y omitidas |
 

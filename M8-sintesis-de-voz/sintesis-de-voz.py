@@ -1,25 +1,34 @@
-
 import pyttsx3
 
 engine = pyttsx3.init()
 
+# speak() crea un motor nuevo por frase, así que los cambios de voz,
+# velocidad y volumen se guardan aquí para aplicarlos cada vez
+settings = {
+    "rate": engine.getProperty("rate"),
+    "volume": engine.getProperty("volume"),
+    "voice": engine.getProperty("voice"),
+}
+
 
 def rate(rate):
-    print("Old rate:", engine.getProperty("rate"))
+    print("Old rate:", settings["rate"])
 
-    engine.setProperty("rate", rate)
+    settings["rate"] = rate
 
-    print("New rate:", engine.getProperty("rate"))
-
+    print("New rate:", settings["rate"])
 
 
 def volume(volume):
-    print("Old volume:", engine.getProperty("volume"))
+    if not 0 <= volume <= 1:
+        print("El volumen va de 0 a 1")
+        return
 
-    engine.setProperty("volume", volume)
+    print("Old volume:", settings["volume"])
 
-    print("New volume:", engine.getProperty("volume"))
+    settings["volume"] = volume
 
+    print("New volume:", settings["volume"])
 
 
 def lis_voices():
@@ -34,21 +43,26 @@ def lis_voices():
         print(" - Age:", voice.age)
 
 
-
 def change_voice(voice_id):
     voices = engine.getProperty("voices")
 
     if 0 <= voice_id < len(voices):
-        engine.setProperty("voice", voices[voice_id].id)
+        settings["voice"] = voices[voice_id].id
         print("Voice changed to:", voices[voice_id].name)
     else:
         print("Invalid voice ID")
 
 
 def speak(text):
-    engine.say(text)
-    engine.runAndWait()
+    # En Windows el mismo motor solo dice la primera frase y las demás
+    # salen mudas; con uno nuevo cada vez se oyen todas
+    new_engine = pyttsx3.Engine()
 
+    for name, value in settings.items():
+        new_engine.setProperty(name, value)
+
+    new_engine.say(text)
+    new_engine.runAndWait()
 
 
 while True:

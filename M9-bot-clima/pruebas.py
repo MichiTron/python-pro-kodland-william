@@ -38,6 +38,14 @@ for fallo in ({"return_value": respuesta("error", 503)},
     texto, hablo = probar(fallo)
     assert texto.startswith("wttr.in no responde") and not hablo
 
+# !weather moon devuelve un dibujo de la luna, no el tiempo de una ciudad
+texto, hablo = probar({"return_value": respuesta("luna\nluna")})
+assert texto.startswith("No encontré") and not hablo
+
+ctx = mock.AsyncMock()
+asyncio.run(bot_clima.weather.callback(ctx, ciudad="a" * 1990))
+assert "muy largo" in ctx.send.call_args.args[0]
+
 assert mejorado.hora_24("05:29 PM") == "17:29"
 assert mejorado.hora_24("12:10 AM") == "00:10"
 assert mejorado.buscar_voz_espanol([]) is None

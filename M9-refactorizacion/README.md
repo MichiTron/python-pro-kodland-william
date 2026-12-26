@@ -41,6 +41,9 @@ Proyecto elegido: el bot del clima,
 | Función más larga (`clima`) | 364 líneas | 23 líneas |
 | Avisos de flake8 | 27 (E303) | 0 |
 
+Las medidas son del momento de la refactorización. Después se añadieron un
+aviso cuando falta la ciudad y un límite de letras.
+
 - La ciudad se envía con `params`. Antes iba pegada a la URL y los caracteres
   `&` y `#` la cortaban: `Paris#x` mostraba el clima de Paris. Los espacios y
   las tildes ya funcionaban.

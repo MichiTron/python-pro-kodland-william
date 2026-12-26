@@ -12,6 +12,8 @@ URL_UBICACION = "https://geocoding-api.open-meteo.com/v1/search"
 URL_CLIMA = "https://api.open-meteo.com/v1/forecast"
 # Sin un límite, una API caída dejaría el comando esperando para siempre
 SEGUNDOS_MAXIMOS = 10
+# Discord rechaza los mensajes de más de 2000 caracteres
+MAX_LETRAS = 100
 
 VARIABLES_CLIMA = (
     "temperature_2m,relative_humidity_2m,apparent_temperature,"
@@ -147,8 +149,21 @@ async def on_ready():
     print("================================")
 
 
+@bot.event
+async def on_command_error(ctx, error):
+    if isinstance(error, commands.MissingRequiredArgument):
+        await ctx.send("Falta la ciudad. Ejemplo: $clima Bogotá")
+    elif not isinstance(error, commands.CommandNotFound):
+        # El resto de errores se siguen viendo en la consola
+        raise error
+
+
 @bot.command()
 async def clima(ctx, *, ciudad):
+    if len(ciudad) > MAX_LETRAS:
+        await ctx.send(f"El nombre es muy largo: máximo {MAX_LETRAS} letras.")
+        return
+
     # requests bloquea; en otro hilo el bot sigue atendiendo mensajes
     try:
         ubicacion = await asyncio.to_thread(buscar_ubicacion, ciudad)

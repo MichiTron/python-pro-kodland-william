@@ -44,6 +44,8 @@ def api_get(ruta, clave=None, timeout=15, **params):
 @lru_cache(maxsize=256)
 def _buscar_cache(texto, tipo, limite):
     grupo = api_get("/search", tipo + "s", q=texto, type=tipo, limit=limite)
+    if "items" not in grupo:
+        raise requests.RequestException("Falta 'items' en la respuesta")
     return tuple(grupo["items"])
 
 
