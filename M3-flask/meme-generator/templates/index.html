@@ -44,11 +44,11 @@
           </li>
           <li class="form-list_item">
             <label for="textTop">Escriba aquí el texto principal</label>
-            <input class="input_text" type="text" placeholder="Top text" name="textTop">
+            <input class="input_text" type="text" placeholder="Top text" id="textTop" name="textTop">
           </li>
           <li class="form-list_item">
             <label for="textBottom">Introduzca aquí el texto inferior</label>
-            <input class="input_text" type="text" placeholder="Bottom text" name="textBottom">
+            <input class="input_text" type="text" placeholder="Bottom text" id="textBottom" name="textBottom">
           </li>
           <li class="form-list_item">
             <label for="color-selector">Definir el color del texto</label>
@@ -81,13 +81,13 @@
     </div>
     <div class="meme-block" id="memeBlock">
       
-      <p class="text_top" style="color: {{selected_color}}; top: {{text_top_y}}">
+      <p class="text_top" style="color: {{selected_color}}; top: {{text_top_y}}{% if text_top_y and text_top_y.isdecimal() %}px{% endif %}">
         {{ text_top or '' }}
       </p>
 
       <img class="meme" src="{{ url_for('serve_images', path=selected_image) }}" alt="{{ selected_image }}">
 
-      <p class="text_bottom" style="color: {{selected_color}}; bottom: {{text_bottom_y}}">
+      <p class="text_bottom" style="color: {{selected_color}}; bottom: {{text_bottom_y}}{% if text_bottom_y and text_bottom_y.isdecimal() %}px{% endif %}">
         {{ text_bottom or '' }}
       </p>
     </div>

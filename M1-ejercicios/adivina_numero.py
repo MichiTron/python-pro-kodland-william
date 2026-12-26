@@ -5,7 +5,11 @@ intentos = 5
 
 for intento in range(1, intentos + 1):
     print(f"Intento {intento}: Adivina el número del 1 al 20: ")
-    numero_usuario = int(input())
+    try:
+        numero_usuario = int(input())
+    except ValueError:
+        print("Eso no es un número.")
+        continue
 
     if numero_usuario == numero_secreto:
         print("¡Felicidades! Adivinaste el número.")

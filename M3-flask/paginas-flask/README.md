@@ -1,7 +1,7 @@
-# Paginas con Flask (M3L1)
+# Páginas con Flask (M3L1)
 
 - 115615 Configurar direcciones web: rutas `/` y `/random_fact` (dato aleatorio). Archivo: `main.py`.
-- 115616 Una pagina secreta: rutas extra `/coin`, `/password` y `/secret`, con enlaces desde la home.
+- 115616 Una página secreta: rutas extra `/coin`, `/password` y `/secret`, con enlaces desde la home.
 
 Ejecutar:
 

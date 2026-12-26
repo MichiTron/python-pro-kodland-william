@@ -1,3 +1,4 @@
+import asyncio
 import os
 
 import discord
@@ -17,12 +18,27 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 # help_command=None para definir nuestro propio $help / $ayuda
-bot = commands.Bot(command_prefix="$", intents=intents, help_command=None)
+# allowed_mentions evita que $repeat sirva para mencionar a @everyone
+bot = commands.Bot(
+    command_prefix="$",
+    intents=intents,
+    help_command=None,
+    allowed_mentions=discord.AllowedMentions.none(),
+)
 
 
 @bot.event
 async def on_ready():
     print(f"Sesión iniciada como {bot.user}")
+
+
+@bot.event
+async def on_command_error(ctx, error):
+    # Argumentos que faltan o que no son números
+    if isinstance(error, commands.UserInputError):
+        await ctx.send("Argumentos inválidos. Escribe $help para ver el uso.")
+    elif not isinstance(error, commands.CommandNotFound):
+        raise error
 
 
 @bot.command()
@@ -32,6 +48,10 @@ async def hello(ctx):
 
 @bot.command()
 async def heh(ctx, count_heh=5):
+    # Discord no admite mensajes vacíos ni de más de 2000 caracteres
+    if not 1 <= count_heh <= 1000:
+        await ctx.send("El número debe estar entre 1 y 1000.")
+        return
     await ctx.send("he" * count_heh)
 
 
@@ -65,7 +85,10 @@ async def roll(ctx, dice: str):
     try:
         results = roll_dice(dice)
     except ValueError:
-        await ctx.send("Formato inválido. Usa NdN, por ejemplo $roll 2d6 (máx. 20 dados, 1000 caras).")
+        await ctx.send(
+            "Formato inválido. Usa NdN, por ejemplo $roll 2d6 "
+            "(máx. 20 dados, 1000 caras)."
+        )
         return
     await ctx.send(f"{', '.join(map(str, results))} (total {sum(results)})")
 
@@ -73,13 +96,17 @@ async def roll(ctx, dice: str):
 @bot.command()
 async def repeat(ctx, times: int, *, content="repitiendo..."):
     """Repite un mensaje varias veces."""
+    if times < 1:
+        await ctx.send("El número de repeticiones debe ser 1 o más.")
+        return
     for _ in range(min(times, 5)):
         await ctx.send(content)
 
 
 async def send_image(ctx, getter):
     try:
-        await ctx.send(getter())
+        # requests bloquea: se ejecuta en otro hilo para no congelar el bot
+        await ctx.send(await asyncio.to_thread(getter))
     except Exception:
         await ctx.send("No pude contactar la API, intenta de nuevo más tarde.")
 
@@ -119,5 +146,8 @@ async def help_command(ctx):
 if __name__ == "__main__":
     token = os.environ.get("DISCORD_TOKEN")
     if not token:
-        raise SystemExit("Define la variable de entorno DISCORD_TOKEN con el token de tu bot.")
+        raise SystemExit(
+            "Define la variable de entorno DISCORD_TOKEN "
+            "con el token de tu bot."
+        )
     bot.run(token)

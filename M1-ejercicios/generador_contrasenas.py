@@ -1,9 +1,13 @@
 import random
 
 # Caracteres que pueden componer la contraseña
-caracteres = "+-/*!&$#?=@abcdefghijklnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+caracteres = ("+-/*!&$#?=@abcdefghijklmnopqrstuvwxyz"
+              "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890")
 
-longitud = int(input("Introduce la longitud de la contraseña: "))
+entrada = input("Introduce la longitud de la contraseña: ")
+if not entrada.isdecimal():
+    raise SystemExit("La longitud debe ser un número entero positivo.")
+longitud = int(entrada)
 contrasena = ""
 
 for i in range(longitud):

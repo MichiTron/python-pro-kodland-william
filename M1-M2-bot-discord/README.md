@@ -31,7 +31,7 @@ python bot.py
 | Comando | Descripción |
 |---|---|
 | `$hello` | Saludo |
-| `$heh [n]` | Repite "he" n veces (por defecto 5) |
+| `$heh [n]` | Repite "he" n veces (por defecto 5, máximo 1000) |
 | `$pass [largo]` | Genera una contraseña (por defecto 10) |
 | `$coin` | Lanza una moneda (Cara o Cruz) |
 | `$emoji` | Envía un emoji aleatorio |
@@ -47,3 +47,4 @@ python bot.py
 
 - `bot.py`: comandos del bot.
 - `bot_logic.py`: funciones (`gen_pass`, `flip_coin`, `random_emoji`, `roll_dice` y las de las APIs).
+- `pruebas.py`: pruebas sin red ni conexión a Discord (`python pruebas.py`).
