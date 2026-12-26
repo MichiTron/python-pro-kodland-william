@@ -21,7 +21,12 @@ DATOS = {
 
 intents = discord.Intents.default()
 intents.message_content = True
-bot = commands.Bot(command_prefix="$", intents=intents)
+# Sin menciones: el nombre de un archivo no debe servir para avisar a todos
+bot = commands.Bot(
+    command_prefix="$",
+    intents=intents,
+    allowed_mentions=discord.AllowedMentions.none(),
+)
 
 
 @bot.event
@@ -43,7 +48,8 @@ async def check(ctx):
     os.makedirs("./images", exist_ok=True)
     for attachment in ctx.message.attachments:
         file_name = os.path.basename(attachment.filename)  # evita rutas como ../
-        path = f"./images/{file_name}"
+        # El id evita que dos fotos con el mismo nombre se pisen
+        path = f"./images/{attachment.id}_{file_name}"
         await attachment.save(path)
 
         # to_thread: el modelo tarda y no debe congelar el bot

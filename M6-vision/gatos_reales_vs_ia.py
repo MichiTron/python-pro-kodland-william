@@ -40,8 +40,12 @@ def get_class(image_path, model_path, labels_path):
         raise FileNotFoundError(f"No existe el archivo: {image_path}")
     modelo, clases = cargar(model_path, labels_path)
 
+    image = Image.open(image_path)
+    # De una animación solo se miraría el primer cuadro: no se acepta
+    if getattr(image, "n_frames", 1) > 1:
+        raise ValueError("la imagen es animada; envía una foto fija")
     # La foto se gira según sus datos EXIF y lo transparente se ve blanco
-    image = ImageOps.exif_transpose(Image.open(image_path)).convert("RGBA")
+    image = ImageOps.exif_transpose(image).convert("RGBA")
     fondo = Image.new("RGBA", image.size, "white")
     image = Image.alpha_composite(fondo, image).convert("RGB")
 
