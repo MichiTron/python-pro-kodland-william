@@ -12,8 +12,9 @@ def mostrar_puntos_casas():
     for casa, puntos_alumnos in PUNTOS_POR_CASA.items():
         total = sum(puntos_alumnos.values())
         # La coma de print añade un segundo espacio. La salida original
-        # lo tenía, así que se mantiene.
-        print(f"Puntos de {casa}: ", total)
+        # lo tenía, así que se mantiene. Sin f-string porque el editor de
+        # Kodland no lo admite.
+        print("Puntos de " + casa + ": ", total)
 
 
 mostrar_puntos_casas()
